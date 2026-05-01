@@ -1,0 +1,53 @@
+asyncapi: '2.6.0'
+info:
+  title: Face Blurring Pipeline
+  version: '1.0.0'
+  description: Асинхронная обработка видео с обнаружением лиц и наложением мозаики
+
+channels:
+  video/frame_extracted:
+    publish:
+      summary: Кадр извлечён из видео
+      message:
+        payload:
+          type: object
+          properties:
+            frame_id:
+              type: integer
+            timestamp:
+              type: string
+            data:
+              type: string
+              description: base64 encoded frame
+
+  video/faces_detected:
+    publish:
+      summary: Лица обнаружены
+      message:
+        payload:
+          type: object
+          properties:
+            frame_id:
+              type: integer
+            faces:
+              type: array
+              items:
+                type: object
+                properties:
+                  x: {type: integer}
+                  y: {type: integer}
+                  w: {type: integer}
+                  h: {type: integer}
+
+  video/mosaic_applied:
+    publish:
+      summary: Мозаика наложена
+      message:
+        payload:
+          type: object
+          properties:
+            frame_id:
+              type: integer
+            status:
+              type: string
+              enum: [success, failed]
